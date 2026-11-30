@@ -19,6 +19,10 @@ local ($::_g0 = do {ref $liveman_append}, $::_e0 = "Liveman::Append"); ::ok $::_
 # 
 # 1. Методы — это Perl-подпрограмма, начинающаяся с ключевого слова `sub`.
 # 1. Особенности — это свойства экземпляров добавляемые ООП-фреймворками, такими как `Aion`, `Mouse`, `Moose`, `Moo`, `Mo`, и начинающиеся с ключевого слова `has`.
+# 1. Аспекты, хэвы и хэвлоки (`Aion`) — объявляются словами `aspect`, `have` и `havelock` с начала строки; попадают в секции `ASPECTS`, `HAVES` и `HAVELOCKS` соответственно.
+# 1. `subtype` (`Aion::Types`) — объявляется словом `subtype` с любым отступом в начале строки и попадает в секцию `SUBTYPES`.
+# 
+# Новый мануал создаётся с секциями в порядке `FEATURES`, `SUBROUTINES`, `ASPECTS`, `HAVES`, `HAVELOCKS`, `SUBTYPES`. Если мануал уже есть, порядок его секций сохраняется — автор волен расположить их по своему усмотрению; недостающие секции лишь дописываются.
 # 
 # # SUBROUTINES
 # 
@@ -87,7 +91,7 @@ local ($::_g0 = do {-e "lib/Alt/The/Plan.md"}, $::_e0 = do {undef}); ::ok define
 
 my $liveman_append = Liveman::Append->new->append("lib/Alt/The/Plan.pm");
 local ($::_g0 = do {$liveman_append->{count}}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{count}	# -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {3}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 3' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {7}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 7' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
 local ($::_g0 = do {-e "lib/Alt/The/Plan.md"}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '-e "lib/Alt/The/Plan.md" # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
@@ -140,6 +144,30 @@ my $plan = Alt::The::Plan->new;
 $plan->miting($meet, $man, $woman)  # -> .3
 ```
 
+# ASPECTS
+
+## alloc
+
+The aspect: has x => (alloc => 1);.
+
+# HAVES
+
+## table
+
+The table.
+
+# HAVELOCKS
+
+## table
+
+The havelock: have table => (name => \'...\');.
+
+# SUBTYPES
+
+## Load[the...]
+
+The subtype Load.
+
 # AUTHOR
 
 Yaroslav O. Kosmina <dart@cpan.org>
@@ -152,6 +180,98 @@ Yaroslav O. Kosmina <dart@cpan.org>
 
 The Alt::The::Plan module is copyright © 2023 Yaroslav O. Kosmina. Rusland. All rights reserved.
 '; ::ok $got eq $expected, 'File lib/Alt/The/Plan.md' or ::diag ::_string_diff($got, $expected) }
+# 
+# `aspect`, `have` и `havelock` учитываются, только если стоят в начале строки (без ведущих пробелов); имена могут быть в кавычках. `subtype` учитывается с любым отступом в начале строки и попадает в секцию `SUBTYPES`.
+# 
+# File lib/Alt/The/Aspect.pm:
+#@> lib/Alt/The/Aspect.pm
+#>> package Alt::The::Aspect;
+#>> 
+#>> aspect 'alloc' => sub { ... };
+#>> 
+#>> have table => (name => 'aspect');
+#>> 
+#>> havelock "table" => sub { ... };
+#>> 
+#>> BEGIN {
+#>> 	subtype 'Load[the...]', where { ... };
+#>> }
+#>> 
+#>> # Not at the start of a line:
+#>> my $x = aspect skipped => sub { ... };
+#>> 	have indented => (name => 'no');
+#>> 
+#>> 1;
+#@< EOF
+# 
+
+*Liveman::Append::_git_user_name = sub {'Yaroslav O. Kosmina'};
+*Liveman::Append::_git_user_email = sub {'dart@cpan.org'};
+*Liveman::Append::_year = sub {2023};
+*Liveman::Append::_license = sub {"Perl5"};
+*Liveman::Append::_land = sub {"Rusland"};
+
+my $liveman_append = Liveman::Append->new->append("lib/Alt/The/Aspect.pm");
+local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {4}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 4' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+
+# 
+# File lib/Alt/The/Aspect.md is:
+{ my $s = 'lib/Alt/The/Aspect.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; my $expected = '# NAME
+
+Alt::The::Aspect - 
+
+# SYNOPSIS
+
+```perl
+use Alt::The::Aspect;
+
+my $aspect = Alt::The::Aspect->new;
+```
+
+# DESCRIPTION
+
+.
+
+# FEATURES
+
+# SUBROUTINES
+
+# ASPECTS
+
+## alloc
+
+.
+
+# HAVES
+
+## table
+
+.
+
+# HAVELOCKS
+
+## table
+
+.
+
+# SUBTYPES
+
+## Load[the...]
+
+.
+
+# AUTHOR
+
+Yaroslav O. Kosmina <dart@cpan.org>
+
+# LICENSE
+
+⚖ **Perl5**
+
+# COPYRIGHT
+
+The Alt::The::Aspect module is copyright © 2023 Yaroslav O. Kosmina. Rusland. All rights reserved.
+'; ::ok $got eq $expected, 'File lib/Alt/The/Aspect.md' or ::diag ::_string_diff($got, $expected) }
 # 
 # # AUTHOR
 # 
