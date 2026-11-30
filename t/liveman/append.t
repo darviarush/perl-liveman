@@ -42,6 +42,12 @@ local ($::_g0 = do {ref $liveman_append}, $::_e0 = "Liveman::Append"); ::ok $::_
 #@> lib/Alt/The/Plan.pm
 #>> package Alt::The::Plan;
 #>> 
+#>> # The table
+#>> have table => (name => 'alt_the_plan');
+#>> 
+#>> # Append has
+#>> has realloc => (is => 'ro');
+#>> 
 #>> sub planner {
 #>> 	my ($self) = @_;
 #>> }
@@ -54,6 +60,17 @@ local ($::_g0 = do {ref $liveman_append}, $::_e0 = "Liveman::Append"); ::ok $::_
 #>> sub _exquise_me {
 #>> 	my ($self, $meet, $man, $woman) = @_;
 #>> }
+#>> 
+#>> BEGIN {
+#>> 	# The subtype Load
+#>> 	subtype 'Load[the...]', where { ... };
+#>> }
+#>> 
+#>> # The aspect: has x => (alloc => 1);
+#>> aspect alloc => sub { ... };
+#>> 
+#>> # The havelock: have table => (name => '...');
+#>> havelock table => sub { ... };
 #>> 
 #>> 1;
 #@< EOF
@@ -70,7 +87,7 @@ local ($::_g0 = do {-e "lib/Alt/The/Plan.md"}, $::_e0 = do {undef}); ::ok define
 
 my $liveman_append = Liveman::Append->new->append("lib/Alt/The/Plan.pm");
 local ($::_g0 = do {$liveman_append->{count}}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{count}	# -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {2}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 2' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {3}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 3' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
 local ($::_g0 = do {-e "lib/Alt/The/Plan.md"}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '-e "lib/Alt/The/Plan.md" # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
@@ -96,6 +113,12 @@ my $plan = Alt::The::Plan->new;
 # DESCRIPTION
 
 .
+
+# FEATURES
+
+## realloc
+
+Append has.
 
 # SUBROUTINES
 

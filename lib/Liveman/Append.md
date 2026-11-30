@@ -42,6 +42,12 @@ File lib/Alt/The/Plan.pm:
 ```perl
 package Alt::The::Plan;
 
+# The table
+have table => (name => 'alt_the_plan');
+
+# Append has
+has realloc => (is => 'ro');
+
 sub planner {
 	my ($self) = @_;
 }
@@ -54,6 +60,17 @@ sub miting {
 sub _exquise_me {
 	my ($self, $meet, $man, $woman) = @_;
 }
+
+BEGIN {
+	# The subtype Load
+	subtype 'Load[the...]', where { ... };
+}
+
+# The aspect: has x => (alloc => 1);
+aspect alloc => sub { ... };
+
+# The havelock: have table => (name => '...');
+havelock table => sub { ... };
 
 1;
 ```
@@ -70,7 +87,7 @@ sub _exquise_me {
 
 my $liveman_append = Liveman::Append->new->append("lib/Alt/The/Plan.pm");
 $liveman_append->{count}	# -> 1
-$liveman_append->{added}	# -> 2
+$liveman_append->{added}	# -> 3
 
 -e "lib/Alt/The/Plan.md" # -> 1
 
@@ -97,6 +114,12 @@ my $plan = Alt::The::Plan->new;
 # DESCRIPTION
 
 .
+
+# FEATURES
+
+## realloc
+
+Append has.
 
 # SUBROUTINES
 
