@@ -1,7 +1,7 @@
 package Liveman;
 use common::sense;
 
-our $VERSION = "4.2";
+our $VERSION = "4.3";
 
 use File::Basename qw/dirname/;
 use File::Find::Wanted qw/find_wanted/;
@@ -577,7 +577,7 @@ Liveman - compiler from Markdown to tests and documentation
 
 =head1 VERSION
 
-4.2
+4.3
 
 =head1 SYNOPSIS
 
