@@ -54,9 +54,8 @@ sub _md_option {
 	my ($self, $name) = @_;
 	my $value = $self->{option}{$name};
 	my $remark = $self->{remark}{$name} // $name;
-	my $is_on = $value? 'X': ' ';
-	my $suffix = defined $value && $value ne 0 && $value ne 1 && $value ne ''? ": $value": '';
-	"$remark.\n\n* [$is_on] $name$suffix"
+	my $suffix = defined $value && $value ne 0? ": $value": '';
+	"$remark.\n\n* [ ] $name$suffix"
 }
 
 # Добавляет или обновляет livemanrc.md
@@ -130,11 +129,11 @@ The file contains a section C<#OPTIONS>, in which each option is written as a li
 
 =over
 
-=item * C<[X]> - enables the option;
+=item * C<[X]> - the option is applied;
 
-=item * C<[ ]> - turns off;
+=item * C<[ ]> - option is not used;
 
-=item * C<[X] with-version: value> - includes with an explicit value.
+=item * C<[X] option: value> - the option is applied with the value C<value> (for non-boolean options).
 
 =back
 
