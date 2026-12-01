@@ -6,44 +6,37 @@ use Pod::Usage;
 use Term::ANSIColor qw/:constants/;
 
 use Liveman;
+use Liveman::RC;
 
 $| = 1;
 
-my $livemanrc = "livemanrc.md";
-my %option = (
-	'with-version' => 0,
-	'without-diff' => 0,
-);
-if(-f $livemanrc) {
-	my $f;
-	open $f, "<:encoding(UTF-8)", $livemanrc, or die "Not open $livemanrc: $!";
-	while(<$f>) {
-		if(/^# OPTIONS\s*$/ .. /^#[\ \t]*$/) {
-			if(/^[-*]\s+\[(?<enable>[ Xx])\]\s+(?<option>[\w-]+)(?::\s+(?<value>.*?))?\s*$/ && $+{enable} ne ' ') {
-				my ($option, $value) = @+{qw/option value/};
-				$option{$option} = $value // 1;
-			}
-		}
-	}
-	close $f;
-};
+my $livemanrc = Liveman::RC->new->load;
+my %option = %{$livemanrc->{option}};
 
 my $parse_options_ok = GetOptions(
-    'help|h'            => \( my $help = 0 ),
-    'version|v'         => \( my $version = 0 ),
-    'man'               => \( my $man  = 0 ),
-    'w|without-diff!'   => \( $option{'without-diff'} //= 0 ),
-    'O|options=s'       => \( my $options ),
-    'p|prove!'          => \( my $prove = 0 ),
-    'o|open!'           => \( my $open = 0 ),
-    'c|compile!'        => \( my $compile_only = 0 ),
-    'f|force!'          => \( my $compile_force = 0 ),
-    'a|append!'         => \( my $append = 0 ),
-    'A|new!'            => \( my $project = 0 ),
-    'V|with-version!'   => \( $option{'with-version'} //= 0 ),
-    'D|cpanfile!'       => \( my $cpanfile = 0 ),
-    'd|diff-cpanfile:s' => \( my $diff_cpanfile ),
+    'help|h'             => \( my $help = 0 ),
+    'version'            => \( my $version = 0 ),
+    'man'                => \( my $man  = 0 ),
+    'w|with-diff!'       => \( my $with_diff = 0 ),
+    'W|without-diff!'    => \( my $without_diff = 0 ),
+    'O|options=s'        => \( my $options ),
+    'p|prove!'           => \( my $prove = 0 ),
+    'o|open!'            => \( my $open = 0 ),
+    'c|compile!'         => \( my $compile_only = 0 ),
+    'f|force!'           => \( my $compile_force = 0 ),
+    'a|append!'          => \( my $append = 0 ),
+    'u|update!'          => \( my $update = 0 ),
+    'A|new!'             => \( my $project = 0 ),
+    'v|with-version!'    => \( my $with_version = 0 ),
+    'V|without-version!' => \( my $without_version = 0 ),
+    'D|cpanfile!'        => \( my $cpanfile = 0 ),
+    'd|diff-cpanfile:s'  => \( my $diff_cpanfile ),
 );
+
+$option{'without-diff'} = 0 if $with_diff;
+$option{'without-diff'} = 1 if $without_diff;
+$option{'with-version'} = 1 if $with_version;
+$option{'with-version'} = 0 if $without_version;
 
 if( !$parse_options_ok ) {
     pod2usage(2);
@@ -68,6 +61,9 @@ elsif($man) {
 elsif($project) {
     require Liveman::Project;
     Liveman::Project->new(pkg => $ARGV[0], license => $ARGV[1])->make;
+}
+elsif($update) {
+    $livemanrc->update;
 }
 elsif($append) {
     require Liveman::Append;
@@ -122,7 +118,7 @@ __END__
 
 =head1 SYNOPSIS
 
-	liveman [-h] [--man] [-A pkg [license]] [-w] [-o][-c][-f][-s][-a] [<files> ...]
+	liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p][-a] [<files> ...]
 
 =head1 DESCRIPTION
 
@@ -146,11 +142,11 @@ B<-h>, B<--help>
 
 Show a certificate and get out.
 
-B<-v>, B<--version>
+B<--version>
 
 Show the version and go out.
 
-	`perl $ENV{PROJECT_DIR}/script/liveman -v` # ~> ^\d+\.\d+$
+	`perl $ENV{PROJECT_DIR}/script/liveman --version` # ~> ^\d+\.\d+$
 
 B<--man>
 
@@ -188,6 +184,12 @@ B<-a>, B<--append>
 
 Add functions in C<*.md> fromC<*.pm> and end.
 
+B<-u>, B<--update>
+
+Create or update C<livemanrc.md> (section C<#OPTIONS>).
+
+It is created with all known options if the file does not exist; otherwise, the missing options are added to it.
+
 B<-A>, B<--new> PACKAGE [LICENSE]
 
 Create a new repository.
@@ -200,13 +202,21 @@ Create a new repository.
 
 =back
 
-B<-V>, B<--with-version>
+B<-v>, B<--with-version>
 
 Adds version to C<requires> by outputting C<-D>/C<--cpanfile> and C<-d>/C<--diff-cpanfile>
 
-B<--without-diff>
+B<-V>, B<--without-version>
 
-Generate tests without C<String::Diff>/C<Data::Dumper>/C<Term::ANSIColor> helpers. Assertions use plain C<Test::More> (C<is>, C<like>, C<ok>) without diff diagnostics.
+Denies the version in C<requires> to the output of C<-D>/C<--cpanfile> and C<-d>/C<--diff-cpanfile>
+
+B<-w>, B<--with-diff>
+
+Generate tests with C<String::Diff>/C<Data::Dumper>/C<Term::ANSIColor> helpers (diffs in diagnostics).
+
+B<-W>, B<--without-diff>
+
+Generate tests without C<String::Diff>/C<Data::Dumper>/C<Term::ANSIColor> helpers. The assertions are regular C<Test::More> (C<is>, C<like>, C<ok>) without diff diagnostics.
 
 B<-D>, B<--cpanfile>
 

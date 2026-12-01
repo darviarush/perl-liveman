@@ -954,7 +954,9 @@ More details in L<Liveman::Cpanfile>.
 
 =head1 CONFIG
 
-Liveman reads C<livemanrc.md> and includes the options from the C<#OPTIONS> section (the C<-[X] option> line includes C<option>):
+Liveman reads C<livemanrc.md> (via L<Liveman::RC>) and includes the options from the C<#OPTIONS> section (the C<-[X] option> line includes C<option>).
+
+You can create or update a file with all known options using the command C<liveman -u> (C<--update>). Command line options (C<-w>/C<-W>, C<-v>/C<-V>) override values from the file.
 
 	open my $f, '>:encoding(UTF-8)', 'livemanrc.md' or die $!;
 	print {$f} << 'END';

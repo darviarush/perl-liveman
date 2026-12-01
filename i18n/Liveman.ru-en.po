@@ -241,8 +241,11 @@ msgstr "And for support:"
 msgid "Подробнее в [Liveman::Cpanfile](https://metacpan.org/pod/Liveman::Cpanfile)."
 msgstr "More details in [Liveman::Cpanfile](https://metacpan.org/pod/Liveman::Cpanfile)."
 
-msgid "Liveman считывает `livemanrc.md` и включает опции из раздела `# OPTIONS` (строка `- [X] option` влючает `option`):"
-msgstr "Liveman reads `livemanrc.md` and includes the options from the `#OPTIONS` section (the `-[X] option` line includes `option`):"
+msgid "Liveman считывает `livemanrc.md` (через [Liveman::RC](https://metacpan.org/pod/Liveman::RC)) и включает опции из раздела `# OPTIONS` (строка `- [X] option` включает `option`)."
+msgstr "Liveman reads `livemanrc.md` (via [Liveman::RC](https://metacpan.org/pod/Liveman::RC)) and includes the options from the `#OPTIONS` section (the `-[X] option` line includes `option`)."
+
+msgid "Создать или обновить файл со всеми известными опциями можно командой `liveman -u` (`--update`). Опции командной строки (`-w`/`-W`, `-v`/`-V`) переопределяют значения из файла."
+msgstr "You can create or update a file with all known options using the command `liveman -u` (`--update`). Command line options (`-w`/`-W`, `-v`/`-V`) override values from the file."
 
 msgid "⚖ **GPLv3**"
 msgstr "⚖ **GPLv3**"

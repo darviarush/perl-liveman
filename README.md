@@ -399,7 +399,9 @@ Twice two:
 
 # CONFIG
 
-Liveman считывает `livemanrc.md` и включает опции из раздела `# OPTIONS` (строка `- [X] option` влючает `option`):
+Liveman считывает `livemanrc.md` (через [Liveman::RC](https://metacpan.org/pod/Liveman::RC)) и включает опции из раздела `# OPTIONS` (строка `- [X] option` включает `option`).
+
+Создать или обновить файл со всеми известными опциями можно командой `liveman -u` (`--update`). Опции командной строки (`-w`/`-W`, `-v`/`-V`) переопределяют значения из файла.
 
 ```perl
 open my $f, '>:encoding(UTF-8)', 'livemanrc.md' or die $!;
