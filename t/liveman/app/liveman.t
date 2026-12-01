@@ -89,8 +89,8 @@ subtest 'OPTIONS' => sub {
 # 
 # Создать новый репозиторий.
 # 
-# * *PACKAGE* — это имя нового пакета, например, `Aion::View`.
-# * *LICENSE* — это имя лицензии, например, GPLv3 или perl_5.
+# * *PACKAGE* – это имя нового пакета, например, `Aion::View`.
+# * *LICENSE* – это имя лицензии, например, GPLv3 или perl_5.
 # 
 # **-v**, **--with-version**
 # 
@@ -106,7 +106,7 @@ subtest 'OPTIONS' => sub {
 # 
 # **-W**, **--without-diff**
 # 
-# Генерировать тесты без хелперов `String::Diff`/`Data::Dumper`/`Term::ANSIColor`. Утверждения — обычные `Test::More` (`is`, `like`, `ok`) без diff-диагностики.
+# Генерировать тесты без хелперов `String::Diff`/`Data::Dumper`/`Term::ANSIColor`. Утверждения – обычные `Test::More` (`is`, `like`, `ok`) без diff-диагностики.
 # 
 # **-D**, **--cpanfile**
 # 

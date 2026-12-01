@@ -89,7 +89,7 @@ sub update {
 			"# OPTIONS\n\n$body\n\n"
 		}emsx;
 
-		# Если секции # OPTIONS нет — добавляем её в конец файла вместе с опциями
+		# Если секции # OPTIONS нет – добавляем её в конец файла вместе с опциями
 		if(!$has_section) {
 			my $option = join "\n\n", map { $self->_md_option($_) } sort keys %{$self->{option}};
 			$_ = ($_ =~ s/\s+\z//r) . "\n\n# OPTIONS\n\n$option\n";

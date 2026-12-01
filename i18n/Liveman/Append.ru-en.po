@@ -5,17 +5,17 @@ msgid "Добавляет руководство по методам и функ
 msgstr "Adds a guide on the methods and functions of the modules (`lib/**.pm`) to their guidelines (`lib/**.md`)."
 
 msgid ""
-"1. Методы — это Perl-подпрограмма, начинающаяся с ключевого слова `sub`.\n"
-"1. Особенности — это свойства экземпляров добавляемые ООП-фреймворками, такими как `Aion`, `Mouse`, `Moose`, `Moo`, `Mo`, и начинающиеся с ключевого слова `has`.\n"
-"1. Аспекты, хэвы и хэвлоки (`Aion`) — объявляются словами `aspect`, `have` и `havelock` с начала строки; попадают в секции `ASPECTS`, `HAVES` и `HAVELOCKS` соответственно.\n"
-"1. `subtype` (`Aion::Types`) — объявляется словом `subtype` с любым отступом в начале строки и попадает в секцию `SUBTYPES`."
+"1. Методы – это Perl-подпрограмма, начинающаяся с ключевого слова `sub`.\n"
+"1. Особенности – это свойства экземпляров добавляемые ООП-фреймворками, такими как `Aion`, `Mouse`, `Moose`, `Moo`, `Mo`, и начинающиеся с ключевого слова `has`.\n"
+"1. Аспекты, хэвы и хэвлоки (`Aion`) – объявляются словами `aspect`, `have` и `havelock` с начала строки; попадают в секции `ASPECTS`, `HAVES` и `HAVELOCKS` соответственно.\n"
+"1. `subtype` (`Aion::Types`) – объявляется словом `subtype` с любым отступом в начале строки и попадает в секцию `SUBTYPES`."
 msgstr ""
 "1. Methods is a Perl subroutine starting with the `sub` keyword.\n"
 "1. Features are instance properties added by OOP frameworks such as `Aion`, `Mouse`, `Moose`, `Moo`, `Mo`, and starting with the `has` keyword.\n"
 "1. Aspects, haves and havelocks (`Aion`) - are declared with the words `aspect`, `have` and `havelock` from the beginning of the line; fall into the `ASPECTS`, `HAVES` and `HAVELOCKS` sections respectively.\n"
 "1. `subtype` (`Aion::Types`) - declared with the word `subtype` with any indentation at the beginning of the line and falls into the `SUBTYPES` section."
 
-msgid "Новый мануал создаётся с секциями в порядке `FEATURES`, `SUBROUTINES`, `ASPECTS`, `HAVES`, `HAVELOCKS`, `SUBTYPES`. Если мануал уже есть, порядок его секций сохраняется — автор волен расположить их по своему усмотрению; недостающие секции лишь дописываются."
+msgid "Новый мануал создаётся с секциями в порядке `FEATURES`, `SUBROUTINES`, `ASPECTS`, `HAVES`, `HAVELOCKS`, `SUBTYPES`. Если мануал уже есть, порядок его секций сохраняется – автор волен расположить их по своему усмотрению; недостающие секции лишь дописываются."
 msgstr "A new manual is created with sections in the order `FEATURES`, `SUBROUTINES`, `ASPECTS`, `HAVES`, `HAVELOCKS`, `SUBTYPES`. If there is already a manual, the order of its sections is preserved - the author is free to arrange them at his own discretion; the missing sections are only added."
 
 msgid "Конструктор."

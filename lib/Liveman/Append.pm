@@ -157,7 +157,7 @@ sub append {
 	if(@missing) {
 		my $new = join "", map { my ($t, $f) = @$_; "# $t\n\n" . $f->("") } @missing;
 		my $re = qr{^\#[\ \t]+ (?:FEATURES|ASPECTS|HAVES|HAVELOCKS|SUBTYPES|SUBROUTINES|METHODS|SUBROUTINES/METHODS)[\ \t]*\n(?:```.*?```|.)*?(?= ^\#\s|\z) }msx;
-		# Блок ставится после последней известной секции, иначе — после DESCRIPTION, иначе — в конец
+		# Блок ставится после последней известной секции, иначе – после DESCRIPTION, иначе – в конец
 		my $last;
 		while(m{$re}g) { $last = pos }
 		if(defined $last) {
