@@ -9,20 +9,40 @@ use Liveman;
 
 $| = 1;
 
+my $livemanrc = "livemanrc.md";
+my %option = (
+	'with-version' => 0,
+	'without-diff' => 0,
+);
+if(-f $livemanrc) {
+	my $f;
+	open $f, "<:encoding(UTF-8)", $livemanrc, or die "Not open $livemanrc: $!";
+	while(<$f>) {
+		if(/^# OPTIONS\s*$/ .. /^#[\ \t]*$/) {
+			if(/^[-*]\s+\[(?<enable>[ Xx])\]\s+(?<option>[\w-]+)(?::\s+(?<value>.*?))?\s*$/ && $+{enable} ne ' ') {
+				my ($option, $value) = @+{qw/option value/};
+				$option{$option} = $value // 1;
+			}
+		}
+	}
+	close $f;
+};
+
 my $parse_options_ok = GetOptions(
-    'help|h'      => \( my $help = 0 ),
-    'version|v'   => \( my $version = 0 ),
-    'man'         => \( my $man  = 0 ),
-    'O|options=s' => \( my $options ),
-    'p|prove!'    => \( my $prove = 0 ),
-    'o|open!'     => \( my $open = 0 ),
-    'c|compile!'  => \( my $compile_only = 0 ),
-    'f|force!'    => \( my $compile_force = 0 ),
-    'a|append!'   => \( my $append = 0 ),
-    'A|new!'      => \( my $project = 0 ),
-    'V|with-version!' => \( my $cpanfile_with_version = 0 ),
-    'D|cpanfile!' => \( my $cpanfile = 0 ),
-    'd|diff_cpanfile:s' => \( my $diff_cpanfile ),
+    'help|h'            => \( my $help = 0 ),
+    'version|v'         => \( my $version = 0 ),
+    'man'               => \( my $man  = 0 ),
+    'w|without-diff!'   => \( $option{'without-diff'} //= 0 ),
+    'O|options=s'       => \( my $options ),
+    'p|prove!'          => \( my $prove = 0 ),
+    'o|open!'           => \( my $open = 0 ),
+    'c|compile!'        => \( my $compile_only = 0 ),
+    'f|force!'          => \( my $compile_force = 0 ),
+    'a|append!'         => \( my $append = 0 ),
+    'A|new!'            => \( my $project = 0 ),
+    'V|with-version!'   => \( $option{'with-version'} //= 0 ),
+    'D|cpanfile!'       => \( my $cpanfile = 0 ),
+    'd|diff-cpanfile:s' => \( my $diff_cpanfile ),
 );
 
 if( !$parse_options_ok ) {
@@ -56,14 +76,14 @@ elsif($append) {
 }
 elsif($cpanfile) {
     require Liveman::Cpanfile;
-    print Liveman::Cpanfile->new->cpanfile($cpanfile_with_version);
+    print Liveman::Cpanfile->new->cpanfile($option{'with-version'});
 }
 elsif(defined $diff_cpanfile) {
 	require File::Spec;
 	require File::Slurper;
 	require File::Path;
 	require Liveman::Cpanfile;
-    my $cpanfile = Liveman::Cpanfile->new->cpanfile($cpanfile_with_version);
+    my $cpanfile = Liveman::Cpanfile->new->cpanfile($option{'with-version'});
 
     my $cpanfile_path = File::Spec->catdir(File::Spec->tmpdir, '.liveman');
     File::Path::mkpath($cpanfile_path);
@@ -83,6 +103,7 @@ else {
         prove => $prove,
         open => $open,
         compile_force => $compile_force,
+        'without-diff' => $option{'without-diff'},
     );
     $liveman->transforms;
     exit 0 if $compile_only;
@@ -182,6 +203,10 @@ Create a new repository.
 B<-V>, B<--with-version>
 
 Adds version to C<requires> by outputting C<-D>/C<--cpanfile> and C<-d>/C<--diff-cpanfile>
+
+B<--without-diff>
+
+Generate tests without C<String::Diff>/C<Data::Dumper>/C<Term::ANSIColor> helpers. Assertions use plain C<Test::More> (C<is>, C<like>, C<ok>) without diff diagnostics.
 
 B<-D>, B<--cpanfile>
 
