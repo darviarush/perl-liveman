@@ -8,10 +8,28 @@ Liveman::RC - создаёт и считывает конфигурационн�
 ```perl
 use Liveman::RC;
 
-my $rc = Liveman::RC->new;
+Liveman::RC->new->update;
+```
 
-$rc->livemanrc  # -> "livemanrc.md"
-$rc->{option}{'without-diff'}  # -> 0
+Файл livemanrc.md является:
+```markdown
+# OPTIONS
+
+Test harness: `prove` or `yath` (`-p`/`--prove` and `-y`/`--yath`).
+
+* [ ] harhess: yath
+
+Extra command line options for the harness (`-O`/`--options`).
+
+* [ ] harness-options
+
+Adds version to `requires` by outputting `-D`/`--cpanfile` and `-d`/`--diff-cpanfile`.
+
+* [ ] with-version
+
+Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers. Assertions use plain `Test::More` (`is`, `like`, `ok`) without diff diagnostics.
+
+* [ ] without-diff
 ```
 
 # DESCRIPTION
@@ -19,18 +37,6 @@ $rc->{option}{'without-diff'}  # -> 0
 Модуль отвечает за `livemanrc.md` — файл с опциями по умолчанию для `liveman`.
 
 Файл содержит секцию `# OPTIONS`, в которой каждая опция записана пунктом списка с чекбоксом:
-
-```markdown
-# OPTIONS
-
-Adds version to `requires` by outputting `-D`/`--cpanfile` and `-d`/`--diff-cpanfile`.
-
-* [ ] with-version
-
-Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers.
-
-* [X] without-diff
-```
 
 * `[X]` — опция применяется;
 * `[ ]` — опция не применяется;
@@ -47,8 +53,10 @@ Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers.
 ```perl
 my $rc = Liveman::RC->new;
 
-$rc->{option}{'with-version'}   # -> 0
-$rc->{option}{'without-diff'}   # -> 0
+$rc->{option}{'with-version'}      # -> 0
+$rc->{option}{'without-diff'}      # -> 0
+$rc->{option}{'harhess'}           # => yath
+$rc->{option}{'harness-options'}   # -> ""
 ```
 
 Можно создавать с другим путём к файлу:
@@ -69,16 +77,17 @@ Liveman::RC->new->livemanrc  # -> "livemanrc.md"
 
 Считывает `livemanrc.md` (если он есть) и заполняет `option` значениями из секции `# OPTIONS`. Если файла нет — ничего не меняет.
 
-File livemanrc.md:
-```markdown
+```perl
+use File::Slurper qw/read_text write_text/;
+
+write_text 'livemanrc.md', << 'END';
 # OPTIONS
 
 * [X] with-version
 
 * [ ] without-diff
-```
+END
 
-```perl
 my $rc = Liveman::RC->new->load;
 $rc->{option}{'with-version'}   # -> 1
 $rc->{option}{'without-diff'}   # -> 0
@@ -96,7 +105,8 @@ $rc->{option}{'without-diff'}   # -> 0
 unlink 'livemanrc.md';
 Liveman::RC->new->update;
 
-my $rc_content = do { open my $f, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$f> };
+my $rc_content = read_text 'livemanrc.md';
+
 $rc_content =~ /\* \[ \] with-version/  # -> 1
 $rc_content =~ /\* \[ \] without-diff/  # -> 1
 ```
@@ -104,24 +114,32 @@ $rc_content =~ /\* \[ \] without-diff/  # -> 1
 Дописывание недостающей опции в существующую секцию:
 
 ```perl
-open my $f, '>:encoding(UTF-8)', 'livemanrc.md' or die $!;
-print {$f} "# OPTIONS\n\nMy custom description.\n\n* [X] with-version\n\n#\n";
-close $f;
+write_text 'livemanrc.md', << "END";
+# OPTIONS
+
+My custom description.
+
+* [X] with-version
+END
 
 Liveman::RC->new->load->update;
 
-my $upd = do { open my $g, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$g> };
-$upd =~ /My custom description/          # -> 1
-$upd =~ /\* \[X\] with-version/          # -> 1
-$upd =~ /\* \[ \] without-diff/          # -> 1
+my $upd = read_text 'livemanrc.md';
+
+$upd =~ /My custom description/ # -> 1
+$upd =~ /\* \[X\] with-version/ # -> 1
+$upd =~ /\* \[ \] without-diff/ # -> 1
 ```
 
 Повторный вызов `update` идемпотентен:
 
 ```perl
-my $before = do { open my $f, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$f> };
+my $before = read_text 'livemanrc.md';
+
 Liveman::RC->new->load->update;
-my $after = do { open my $f, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$f> };
+
+my $after = read_text 'livemanrc.md';
+
 $before eq $after  # -> 1
 ```
 

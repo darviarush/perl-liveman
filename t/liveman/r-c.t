@@ -8,29 +8,34 @@ use common::sense; use open qw/:std :utf8/;  use Carp qw//; use Cwd qw//; use Fi
 subtest 'SYNOPSIS' => sub { 
 use Liveman::RC;
 
-my $rc = Liveman::RC->new;
+Liveman::RC->new->update;
 
-local ($::_g0 = do {$rc->livemanrc}, $::_e0 = do {"livemanrc.md"}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->livemanrc  # -> "livemanrc.md"' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'without-diff\'}  # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+# 
+# Файл livemanrc.md является:
+{ my $s = 'livemanrc.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; my $expected = '# OPTIONS
 
+Test harness: `prove` or `yath` (`-p`/`--prove` and `-y`/`--yath`).
+
+* [ ] harhess: yath
+
+Extra command line options for the harness (`-O`/`--options`).
+
+* [ ] harness-options
+
+Adds version to `requires` by outputting `-D`/`--cpanfile` and `-d`/`--diff-cpanfile`.
+
+* [ ] with-version
+
+Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers. Assertions use plain `Test::More` (`is`, `like`, `ok`) without diff diagnostics.
+
+* [ ] without-diff
+'; ::ok $got eq $expected, 'File livemanrc.md' or ::diag ::_string_diff($got, $expected) }
 # 
 # # DESCRIPTION
 # 
 # Модуль отвечает за `livemanrc.md` — файл с опциями по умолчанию для `liveman`.
 # 
 # Файл содержит секцию `# OPTIONS`, в которой каждая опция записана пунктом списка с чекбоксом:
-# 
-
-# # OPTIONS
-# 
-# Adds version to `requires` by outputting `-D`/`--cpanfile` and `-d`/`--diff-cpanfile`.
-# 
-# * [ ] with-version
-# 
-# Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers.
-# 
-# * [X] without-diff
-
 # 
 # * `[X]` — опция применяется;
 # * `[ ]` — опция не применяется;
@@ -47,8 +52,10 @@ local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defin
 ::done_testing; }; subtest 'new (%param)' => sub { 
 my $rc = Liveman::RC->new;
 
-local ($::_g0 = do {$rc->{option}{'with-version'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'with-version\'}   # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'without-diff\'}   # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$rc->{option}{'with-version'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'with-version\'}      # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'without-diff\'}      # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$rc->{option}{'harhess'}}, $::_e0 = "yath"); ::ok $::_g0 eq $::_e0, '$rc->{option}{\'harhess\'}           # => yath' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$rc->{option}{'harness-options'}}, $::_e0 = do {""}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'harness-options\'}   # -> ""' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
 # 
 # Можно создавать с другим путём к файлу:
@@ -69,16 +76,17 @@ local ($::_g0 = do {Liveman::RC->new->livemanrc}, $::_e0 = do {"livemanrc.md"});
 # 
 # Считывает `livemanrc.md` (если он есть) и заполняет `option` значениями из секции `# OPTIONS`. Если файла нет — ничего не меняет.
 # 
-# File livemanrc.md:
-#@> livemanrc.md
-#>> # OPTIONS
-#>> 
-#>> * [X] with-version
-#>> 
-#>> * [ ] without-diff
-#@< EOF
-# 
 ::done_testing; }; subtest 'load ()' => sub { 
+use File::Slurper qw/read_text write_text/;
+
+write_text 'livemanrc.md', << 'END';
+# OPTIONS
+
+* [X] with-version
+
+* [ ] without-diff
+END
+
 my $rc = Liveman::RC->new->load;
 local ($::_g0 = do {$rc->{option}{'with-version'}}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'with-version\'}   # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'without-diff\'}   # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
@@ -96,7 +104,8 @@ local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defin
 unlink 'livemanrc.md';
 Liveman::RC->new->update;
 
-my $rc_content = do { open my $f, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$f> };
+my $rc_content = read_text 'livemanrc.md';
+
 local ($::_g0 = do {$rc_content =~ /\* \[ \] with-version/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc_content =~ /\* \[ \] with-version/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 local ($::_g0 = do {$rc_content =~ /\* \[ \] without-diff/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc_content =~ /\* \[ \] without-diff/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
@@ -104,24 +113,32 @@ local ($::_g0 = do {$rc_content =~ /\* \[ \] without-diff/}, $::_e0 = do {1}); :
 # Дописывание недостающей опции в существующую секцию:
 # 
 
-open my $f, '>:encoding(UTF-8)', 'livemanrc.md' or die $!;
-print {$f} "# OPTIONS\n\nMy custom description.\n\n* [X] with-version\n\n#\n";
-close $f;
+write_text 'livemanrc.md', << "END";
+# OPTIONS
+
+My custom description.
+
+* [X] with-version
+END
 
 Liveman::RC->new->load->update;
 
-my $upd = do { open my $g, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$g> };
-local ($::_g0 = do {$upd =~ /My custom description/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /My custom description/          # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$upd =~ /\* \[X\] with-version/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /\* \[X\] with-version/          # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$upd =~ /\* \[ \] without-diff/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /\* \[ \] without-diff/          # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+my $upd = read_text 'livemanrc.md';
+
+local ($::_g0 = do {$upd =~ /My custom description/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /My custom description/ # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$upd =~ /\* \[X\] with-version/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /\* \[X\] with-version/ # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+local ($::_g0 = do {$upd =~ /\* \[ \] without-diff/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /\* \[ \] without-diff/ # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
 # 
 # Повторный вызов `update` идемпотентен:
 # 
 
-my $before = do { open my $f, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$f> };
+my $before = read_text 'livemanrc.md';
+
 Liveman::RC->new->load->update;
-my $after = do { open my $f, '<:encoding(UTF-8)', 'livemanrc.md' or die $!; local $/; <$f> };
+
+my $after = read_text 'livemanrc.md';
+
 local ($::_g0 = do {$before eq $after}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$before eq $after  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
 # 

@@ -1,6 +1,9 @@
 msgid "Liveman::RC - создаёт и считывает конфигурационный файл `livemanrc.md`"
 msgstr "Liveman::RC - creates and reads the configuration file `livemanrc.md`"
 
+msgid "Файл livemanrc.md является:"
+msgstr "The livemanrc.md file is:"
+
 msgid "Модуль отвечает за `livemanrc.md` — файл с опциями по умолчанию для `liveman`."
 msgstr "The module is responsible for `livemanrc.md` - a file with default options for `liveman`."
 

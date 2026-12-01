@@ -41,6 +41,9 @@ msgstr "Convert the *lib/\\*\\*.md* files, even if they have not changed."
 msgid "Использовать для тестов утилиту `prove`, а не `yath`."
 msgstr "Use the `prove` utility for tests, not `yath`."
 
+msgid "Использовать для тестов утилиту `yath`, а не `prove`."
+msgstr "Use the `yath` utility for tests, not `prove`."
+
 msgid "Открыть покрытие в браузере."
 msgstr "Open the coating in the browser."
 

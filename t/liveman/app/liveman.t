@@ -6,7 +6,7 @@ use common::sense; use open qw/:std :utf8/;  use Carp qw//; use Cwd qw//; use Fi
 # # SYNOPSIS
 # 
 
-# liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p][-a] [<files> ...]
+# liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p|-y] [-a] [<files> ...]
 
 # 
 # # DESCRIPTION
@@ -54,6 +54,10 @@ subtest 'OPTIONS' => sub {
 # **-p**, **--prove**
 # 
 # Использовать для тестов утилиту `prove`, а не `yath`.
+# 
+# **-y**, **--yath**
+# 
+# Использовать для тестов утилиту `yath`, а не `prove`.
 # 
 # **-o**, **--open**
 # 

@@ -19,8 +19,9 @@ my $parse_options_ok = GetOptions(
     'man'                => \( my $man  = 0 ),
     'w|with-diff!'       => \( my $with_diff = 0 ),
     'W|without-diff!'    => \( my $without_diff = 0 ),
-    'O|options=s'        => \( my $options ),
-    'p|prove!'           => \( my $prove = 0 ),
+    'O|options=s'        => \( my $options_str ),
+    'p|prove!'           => \( my $prove_flag = 0 ),
+    'y|yath!'            => \( my $yath_flag = 0 ),
     'o|open!'            => \( my $open = 0 ),
     'c|compile!'         => \( my $compile_only = 0 ),
     'f|force!'           => \( my $compile_force = 0 ),
@@ -37,6 +38,13 @@ $option{'without-diff'} = 0 if $with_diff;
 $option{'without-diff'} = 1 if $without_diff;
 $option{'with-version'} = 1 if $with_version;
 $option{'with-version'} = 0 if $without_version;
+
+my $prove = $option{harhess} eq 'prove';
+my $options = $option{'harness-options'};
+
+$prove = 1, $options = '' if $prove_flag;
+$prove = 0, $options = '' if $yath_flag;
+$options = $options_str if $options_str;
 
 if( !$parse_options_ok ) {
     pod2usage(2);
@@ -118,7 +126,7 @@ __END__
 
 =head1 SYNOPSIS
 
-	liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p][-a] [<files> ...]
+	liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p|-y] [-a] [<files> ...]
 
 =head1 DESCRIPTION
 
@@ -163,6 +171,10 @@ Convert the I<lib/**.md> files, even if they have not changed.
 B<-p>, B<--prove>
 
 Use the C<prove> utility for tests, not C<yath>.
+
+B<-y>, B<--yath>
+
+Use the C<yath> utility for tests, not C<prove>.
 
 B<-o>, B<--open>
 

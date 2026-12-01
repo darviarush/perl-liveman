@@ -6,7 +6,7 @@ liveman - «живое руководство». Утилита для конв�
 # SYNOPSIS
 
 ```sh
-liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p][-a] [<files> ...]
+liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p|-y] [-a] [<files> ...]
 ```
 
 # DESCRIPTION
@@ -54,6 +54,10 @@ liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p][-a] [<file
 **-p**, **--prove**
 
 Использовать для тестов утилиту `prove`, а не `yath`.
+
+**-y**, **--yath**
+
+Использовать для тестов утилиту `yath`, а не `prove`.
 
 **-o**, **--open**
 
