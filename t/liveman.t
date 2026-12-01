@@ -419,7 +419,9 @@ print 1 + 1;
 END
 close $f;
 
-system 'liveman -c lib/OptExample.md';
+`perl $ENV{PROJECT_DIR}/script/liveman -c lib/OptExample.md`;
+
+local ($::_g0 = do {-e 't/opt-example.t'}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '-e \'t/opt-example.t\'  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 
 my $test = do { open my $t, '<:encoding(UTF-8)', 't/opt-example.t' or die $!; local $/; <$t> };
 local ($::_g0 = do {$test =~ /use String::Diff/}, $::_e0 = do {""}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$test =~ /use String::Diff/  # -> ""' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;

@@ -976,7 +976,9 @@ You can create or update a file with all known options using the command C<livem
 	END
 	close $f;
 	
-	system 'liveman -c lib/OptExample.md';
+	`perl $ENV{PROJECT_DIR}/script/liveman -c lib/OptExample.md`;
+	
+	-e 't/opt-example.t'  # -> 1
 	
 	my $test = do { open my $t, '<:encoding(UTF-8)', 't/opt-example.t' or die $!; local $/; <$t> };
 	$test =~ /use String::Diff/  # -> ""
