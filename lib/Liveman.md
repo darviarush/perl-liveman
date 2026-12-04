@@ -5,7 +5,7 @@ Liveman - компиллятор из markdown в тесты и документ
 
 # VERSION
 
-4.3
+4.4
 
 # SYNOPSIS
 

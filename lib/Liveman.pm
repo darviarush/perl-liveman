@@ -1,7 +1,7 @@
 package Liveman;
 use common::sense;
 
-our $VERSION = "4.3";
+our $VERSION = "4.4";
 
 use File::Basename qw/dirname/;
 use File::Find::Wanted qw/find_wanted/;
@@ -400,12 +400,13 @@ sub transform {
 	my ($self, $md, $test) = @_;
 	local $_;
 
+	my $md_local = $md;
 	my $test_md = $test // $self->test_path($md);
 	$md = File::Spec->rel2abs($md);
 	$test = $test_md;
 	my $test_abs = File::Spec->rel2abs($test_md);
 
-	print colored(" ^‥^", "bright_black"), " $md ", colored("-->", "bright_black"), " $test ", colored("...", "bright_white"), " ";
+	print colored(" ^‥^", "bright_black"), " $md_local ", colored("-->", "bright_black"), " $test ", colored("...", "bright_white"), " ";
 
 	my $markdown = read_text($md);
 
@@ -596,7 +597,7 @@ Liveman - compiler from Markdown to tests and documentation
 
 =head1 VERSION
 
-4.3
+4.4
 
 =head1 SYNOPSIS
 
