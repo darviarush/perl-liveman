@@ -349,31 +349,33 @@ use String::Diff qw//;
 use Data::Dumper qw//;
 use Term::ANSIColor qw//;
 
-my $white = Term::ANSIColor::color('BRIGHT_WHITE');
-my $red = Term::ANSIColor::color('BRIGHT_RED');
-my $green = Term::ANSIColor::color('BRIGHT_GREEN');
-my $reset = Term::ANSIColor::color('RESET');
-my @diff = (
-	remove_open => "$white\[$red",
-	remove_close => "$white]$reset",
-	append_open => "$white\{$green",
-	append_close => "$white}$reset",
-);
-
-sub _string_diff {
-	my ($got, $expected, $chunk) = @_;
-	$got = substr($got, 0, length $expected) if $chunk == 1;
-	$got = substr($got, -length $expected) if $chunk == -1;
-	String::Diff::diff_merge($got, $expected, @diff)
-}
-
-sub _struct_diff {
-	my ($got, $expected) = @_;
-	String::Diff::diff_merge(
-		Data::Dumper->new([$got], ['diff'])->Indent(0)->Useqq(1)->Dump,
-		Data::Dumper->new([$expected], ['diff'])->Indent(0)->Useqq(1)->Dump,
-		@diff
-	)
+{
+	my $white = Term::ANSIColor::color('BRIGHT_WHITE');
+	my $red = Term::ANSIColor::color('BRIGHT_RED');
+	my $green = Term::ANSIColor::color('BRIGHT_GREEN');
+	my $reset = Term::ANSIColor::color('RESET');
+	my @diff = (
+		remove_open => "$white\[$red",
+		remove_close => "$white]$reset",
+		append_open => "$white\{$green",
+		append_close => "$white}$reset",
+	);
+	
+	sub _string_diff {
+		my ($got, $expected, $chunk) = @_;
+		$got = substr($got, 0, length $expected) if $chunk == 1;
+		$got = substr($got, -length $expected) if $chunk == -1;
+		String::Diff::diff_merge($got, $expected, @diff)
+	}
+	
+	sub _struct_diff {
+		my ($got, $expected) = @_;
+		String::Diff::diff_merge(
+			Data::Dumper->new([$got], ['diff'])->Indent(0)->Useqq(1)->Dump,
+			Data::Dumper->new([$expected], ['diff'])->Indent(0)->Useqq(1)->Dump,
+			@diff
+		)
+	}
 }
 
 END2
