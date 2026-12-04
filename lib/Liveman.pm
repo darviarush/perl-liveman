@@ -29,14 +29,15 @@ sub test_path {
 	my ($self, $md) = @_;
 
 	my ($volume, $chains) = File::Spec->splitpath($md, 1);
-	my @dirs = File::Spec->splitdir($chains);
+	my @dirs = grep { length } File::Spec->splitdir($chains);
 
-	shift @dirs; # Удаляем lib
+	# Удаляем всё до последнего компонента lib включительно (работает и для абсолютных путей)
+	my $i = -1;
+	for(my $k = 0; $k < @dirs; $k++) { $i = $k if $dirs[$k] eq 'lib' }
+	$i >= 0 ? @dirs = @dirs[$i+1 .. $#dirs]: shift @dirs;
 	$dirs[$#dirs] =~ s!\.md$!\.t!;
 
-	my $md = File::Spec->catfile("t", map { lcfirst($_) =~ s/[A-Z]/"-" . lc $&/gre } @dirs);
-
-	$md
+	File::Spec->catfile("t", map { lcfirst($_) =~ s/[A-Z]/"-" . lc $&/gre } @dirs);
 }
 
 # Трансформирует md-файлы
@@ -184,8 +185,14 @@ sub load_po {
 	return $self unless $md;
 
 	my ($volume, $chains) = File::Spec->splitpath($md, 1);
-	my @dirs = File::Spec->splitdir($chains);
-	$dirs[0] = 'i18n'; # Удаляем lib
+	my @dirs = grep { length } File::Spec->splitdir($chains);
+
+	# Отрезаем всё до последнего lib включительно (путь может быть абсолютным)
+	my $i = -1;
+	for(my $k = 0; $k < @dirs; $k++) { $i = $k if $dirs[$k] eq 'lib' }
+	@dirs = $i >= 0? @dirs[$i+1 .. $#dirs]: @dirs[1 .. $#dirs];
+
+	unshift @dirs, 'i18n';
 	$dirs[$#dirs] =~ s!\.md$!\.$from-$to.po!;
 
 	$self->{po_file} = File::Spec->catfile(@dirs);
@@ -321,11 +328,18 @@ BEGIN {
 	my $project_name = $dirs[$#dirs-%(T_DIRS)];
 	my @test_dirs = @dirs[$#dirs-%(T_DIRS)+2 .. $#dirs];
 
-	$ENV{TMPDIR} = $ENV{LIVEMAN_TMPDIR} if exists $ENV{LIVEMAN_TMPDIR};
+	my $live_root = File::Spec->catdir($ENV{LIVEMAN_TMPDIR} // File::Spec->tmpdir, '.liveman');
+	$ENV{TMPDIR} = $live_root;
 
-	my $dir_for_tests = File::Spec->catfile(File::Spec->tmpdir, ".liveman", $project_name, join("!", @test_dirs, File::Basename::basename(__FILE__)));
+	my $dir_for_tests = File::Spec->catfile($live_root, $project_name, join("!", @test_dirs, File::Basename::basename(__FILE__)));
 	
-	File::Find::find(sub { chmod 0700, $_ if !/^\.{1,2}\z/ }, $dir_for_tests), File::Path::rmtree($dir_for_tests) if -e $dir_for_tests;
+	my $cwd = Cwd::abs_path(Cwd::getcwd);
+	my $target = Cwd::abs_path($dir_for_tests) // '';
+	chdir File::Spec->rootdir if length $target && index($cwd, $target) == 0;
+	if(-e $dir_for_tests) {
+		File::Find::find(sub { chmod 0700, $_ if !/^\.{1,2}\z/ }, $dir_for_tests) if -d $dir_for_tests;
+		File::Path::rmtree($dir_for_tests);
+	}
 	File::Path::mkpath($dir_for_tests);
 	
 	chdir $dir_for_tests or die "chdir $dir_for_tests: $!";
@@ -385,7 +399,11 @@ END2
 sub transform {
 	my ($self, $md, $test) = @_;
 	local $_;
-	$test //= $self->test_path($md);
+
+	my $test_md = $test // $self->test_path($md);
+	$md = File::Spec->rel2abs($md);
+	$test = $test_md;
+	my $test_abs = File::Spec->rel2abs($test_md);
 
 	print colored(" ^‥^", "bright_black"), " $md ", colored("-->", "bright_black"), " $test ", colored("...", "bright_white"), " ";
 
@@ -478,7 +496,7 @@ sub transform {
 	);
 	$test_head =~ s/%\((\w+)\)/$inter{$1}/ge;
 
-	write_text $test, join "", $test_head, @test;
+	write_text $test_abs, join "", $test_head, @test;
 
 	# Меняем версию:
 	my $v = uc "version";
@@ -514,7 +532,7 @@ sub transform {
 sub tests {
 	my ($self) = @_;
 
-	local $ENV{LIVEMAN_TMPDIR} = Cwd::abs_path(File::Spec->catfile($ENV{TMPDIR} // '/tmp'));
+	local $ENV{LIVEMAN_TMPDIR} = Cwd::abs_path(File::Spec->catdir($ENV{TMPDIR} // File::Spec->tmpdir, '.liveman'));
 	mkpath($ENV{LIVEMAN_TMPDIR});
 
 	my $cover = "/usr/bin/site_perl/cover";
