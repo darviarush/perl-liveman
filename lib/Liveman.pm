@@ -83,9 +83,9 @@ sub transforms {
 	$self
 }
 
-# Эскейпинг для qr!!
+# Эскейпинг для qr{}
 sub _qr_esc($) {
-	$_[0] =~ s/!/\\!/gr
+	$_[0]
 }
 
 # Эскейпинг для строки в двойных кавычках
@@ -117,14 +117,14 @@ sub _to_testing {
 			elsif(exists $x{file}) { "{ my \$s = '${\_q_esc $x{file}}'; open my \$__f__, '<:encoding(UTF-8)', \$s or die \"Read \$s: \$!\"; my \$got = join '', <\$__f__>; close \$__f__; ::is \$got, '${\_q_esc $expected}', '$q' }\n" }
 			elsif(exists $x{like}) { "::like scalar do {$code}, qr{${\_qr_esc $expected}}, '$q';\n" }
 			elsif(exists $x{unlike}) { "::unlike scalar do {$code}, qr{${\_qr_esc $expected}}, '$q';\n" }
-			elsif(exists $x{qqbegins}) { "::like scalar do {$code}, \"${\_qq_esc $expected}\", '$q';\n" }
-			elsif(exists $x{qqends}) { "::like scalar do {$code}, \"${\_qq_esc $expected}\", '$q';\n" }
-			elsif(exists $x{qqinners}) { "::like scalar do {$code}, \"${\_qq_esc $expected}\", '$q';\n" }
-			elsif(exists $x{begins}) { "::like scalar do {$code}, '${\_q_esc $expected}', '$q';\n" }
-			elsif(exists $x{ends}) { "::like scalar do {$code}, '${\_q_esc $expected}', '$q';\n" }
-			elsif(exists $x{inners}) { "::like scalar do {$code}, '${\_q_esc $expected}', '$q';\n" }
-			elsif(exists $x{error}) { "eval {$code}; ::like \$\@, '${\_q_esc $expected}', '$q';\n" }
-			elsif(exists $x{qqerror}) { "eval {$code}; ::like \$\@, \"${\_qq_esc $expected}\", '$q';\n" }
+			elsif(exists $x{qqbegins}) { "::like scalar do {$code}, do { my \$e = \"${\_qq_esc $expected}\"; qr{^\\Q\$e\\E} }, '$q';\n" }
+			elsif(exists $x{qqends}) { "::like scalar do {$code}, do { my \$e = \"${\_qq_esc $expected}\"; qr{\\Q\$e\\E\$} }, '$q';\n" }
+			elsif(exists $x{qqinners}) { "::like scalar do {$code}, do { my \$e = \"${\_qq_esc $expected}\"; qr{\\Q\$e\\E} }, '$q';\n" }
+			elsif(exists $x{begins}) { "::like scalar do {$code}, do { my \$e = '${\_q_esc $expected}'; qr{^\\Q\$e\\E} }, '$q';\n" }
+			elsif(exists $x{ends}) { "::like scalar do {$code}, do { my \$e = '${\_q_esc $expected}'; qr{\\Q\$e\\E\$} }, '$q';\n" }
+			elsif(exists $x{inners}) { "::like scalar do {$code}, do { my \$e = '${\_q_esc $expected}'; qr{\\Q\$e\\E} }, '$q';\n" }
+			elsif(exists $x{error}) { "eval {$code}; ::like \$\@, do { my \$e = '${\_q_esc $expected}'; qr{^\\Q\$e\\E} }, '$q';\n" }
+			elsif(exists $x{qqerror}) { "eval {$code}; ::like \$\@, do { my \$e = \"${\_qq_esc $expected}\"; qr{^\\Q\$e\\E} }, '$q';\n" }
 			elsif(exists $x{qrerror}) { "eval {$code}; ::like \$\@, qr{${\_qr_esc $expected}}, '$q';\n" }
 			elsif(exists $x{unqrerror}) { "eval {$code}; ::unlike \$\@, qr{${\_qr_esc $expected}}, '$q';\n" }
 			else { # Что-то ужасное вырвалось на волю!
@@ -150,8 +150,8 @@ sub _to_testing {
 	elsif(exists $x{begins}) { "local (\$::_g0 = do {$code}, \$::_e0 = '${\_q_esc $expected}'); ::ok \$::_g0 =~ /^\${\\quotemeta \$::_e0}/, '$q' or ::diag ::_string_diff(\$::_g0, \$::_e0, 1); $clear\n" }
 	elsif(exists $x{ends}) { "local (\$::_g0 = do {$code}, \$::_e0 = '${\_q_esc $expected}'); ::ok \$::_g0 =~ /\${\\quotemeta \$::_e0}\$/, '$q' or ::diag ::_string_diff(\$::_g0, \$::_e0, -1); $clear\n" }
 	elsif(exists $x{inners}) { "local (\$::_g0 = do {$code}, \$::_e0 = '${\_q_esc $expected}'); ::ok \$::_g0 =~ quotemeta \$::_e0, '$q' or ::diag ::_string_diff(\$::_g0, \$::_e0, 0); $clear\n" }
-	elsif(exists $x{error}) { "eval {$code}; local (\$::_g0 = \$\@, \$::_e0 = '${\_q_esc $expected}'); ok defined(\$::_g0) && \$::_g0 =~ /^\${\\quotemeta \$::_e0}/, '$q' or ::diag ::_string_diff(\$::_g0, \$::_e0, 1); $clear\n" }
-	elsif(exists $x{qqerror}) { "eval {$code}; local (\$::_g0 = \$\@, \$::_e0 = \"${\_qq_esc $expected}\"); ok defined(\$::_g0) && \$::_g0 =~ /^\${\\quotemeta \$::_e0}/, '$q' or ::diag ::_string_diff(\$::_g0, \$::_e0, 1); $clear\n" }
+	elsif(exists $x{error}) { "eval {$code}; local (\$::_g0 = \$\@, \$::_e0 = do { my \$E = \"${\_q_esc $expected}\"; qr{^\\Q\$E\\E} }); ok defined(\$::_g0) && \$::_g0 =~ \$::_e0, '$q' or ::diag defined(\$::_g0)? \"Got:\$::_g0\": 'Got is undef'; $clear\n" }
+	elsif(exists $x{qqerror}) { "eval {$code}; local (\$::_g0 = \$\@, \$::_e0 = do { my \$E = \"$expected\"; qr{^\\Q\$E\\E} }); ok defined(\$::_g0) && \$::_g0 =~ \$::_e0, '$q' or ::diag defined(\$::_g0)? \"Got:\$::_g0\": 'Got is undef'; $clear\n" }
 	elsif(exists $x{qrerror}) { "eval {$code}; local (\$::_g0 = \$\@, \$::_e0 = qr{${\_qr_esc $expected}}); ok defined(\$::_g0) && \$::_g0 =~ \$::_e0, '$q' or ::diag defined(\$::_g0)? \"Got:\$::_g0\": 'Got is undef'; $clear\n" }
 	elsif(exists $x{unqrerror}) { "eval {$code}; local (\$::_g0 = \$\@, \$::_e0 = qr{${\_qr_esc $expected}}); ok defined(\$::_g0) && \$::_g0 !~ \$::_e0, '$q' or ::diag defined(\$::_g0)? \"Got:\$::_g0\": 'Got is undef'; $clear\n" }
 	else { # Что-то ужасное вырвалось на волю!
@@ -288,7 +288,7 @@ sub markdown2pod {
 sub test_head {
 	my ($self) = @_;
 	
-	join "", << 'END', $self->{'without-diff'}? "": << 'END2';
+	join "", << 'END', $self->{without_diff}? "": << 'END2';
 use common::sense;
 use open qw/:std :utf8/;
 
@@ -860,11 +860,11 @@ Returns the header (preamble) of the generated C<t/**.t> file.
 Typically the header contains the C<_string_diff>/C<_struct_diff> helpers and includes C<String::Diff>, C<Data::Dumper>, C<Term::ANSIColor>. With the C<without-diff> option, these helpers and modules are not included - the tests use only C<Test::More>.
 
 	my $head = Liveman->new->test_head;
-	$head =~ /use Test::More 0\.98;/     # -> 1
+	$head =~ /use Test::More 0\.98;/    # -> 1
 	$head =~ /use String::Diff/         # -> 1
 	$head =~ /sub _string_diff/         # -> 1
 	
-	my $head_no_diff = Liveman->new('without-diff' => 1)->test_head;
+	my $head_no_diff = Liveman->new(without_diff => 1)->test_head;
 	$head_no_diff =~ /use Test::More 0\.98;/  # -> 1
 	$head_no_diff =~ /use String::Diff/       # -> ""
 	$head_no_diff =~ /sub _string_diff/       # -> ""

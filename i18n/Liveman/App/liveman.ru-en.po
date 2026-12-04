@@ -88,6 +88,9 @@ msgstr "Generate tests with `String::Diff`/`Data::Dumper`/`Term::ANSIColor` help
 msgid "Генерировать тесты без хелперов `String::Diff`/`Data::Dumper`/`Term::ANSIColor`. Утверждения – обычные `Test::More` (`is`, `like`, `ok`) без diff-диагностики."
 msgstr "Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers. The assertions are regular `Test::More` (`is`, `like`, `ok`) without diff diagnostics."
 
+msgid "Используйте с `-f`/`--force`, чтобы перекомпилировать мануал."
+msgstr "Use with `-f`/`--force` to recompile the manual."
+
 msgid "Распечатать примерный cpanfile."
 msgstr "Print a sample cpanfile."
 
