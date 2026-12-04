@@ -12,7 +12,7 @@ Liveman::RC->new->update;
 
 # 
 # Файл livemanrc.md является:
-{ my $s = 'livemanrc.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; my $expected = '# OPTIONS
+{ my $s = 'livemanrc.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; ::is $got, '# OPTIONS
 
 Test harness: `prove` or `yath` (`-p`/`--prove` and `-y`/`--yath`).
 
@@ -29,7 +29,7 @@ Adds version to `requires` by outputting `-D`/`--cpanfile` and `-d`/`--diff-cpan
 Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers. Assertions use plain `Test::More` (`is`, `like`, `ok`) without diff diagnostics.
 
 * [ ] without-diff
-'; ::ok $got eq $expected, 'File livemanrc.md' or ::diag ::_string_diff($got, $expected) }
+', 'File livemanrc.md' }
 # 
 # # DESCRIPTION
 # 
@@ -52,16 +52,16 @@ Generate tests without `String::Diff`/`Data::Dumper`/`Term::ANSIColor` helpers. 
 ::done_testing; }; subtest 'new (%param)' => sub { 
 my $rc = Liveman::RC->new;
 
-local ($::_g0 = do {$rc->{option}{'with-version'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'with-version\'}      # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'without-diff\'}      # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$rc->{option}{'harhess'}}, $::_e0 = "yath"); ::ok $::_g0 eq $::_e0, '$rc->{option}{\'harhess\'}           # => yath' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$rc->{option}{'harness-options'}}, $::_e0 = do {""}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'harness-options\'}   # -> ""' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$rc->{option}{'with-version'}}, scalar do {0}, '$rc->{option}{\'with-version\'}      # -> 0';
+::is scalar do {$rc->{option}{'without-diff'}}, scalar do {0}, '$rc->{option}{\'without-diff\'}      # -> 0';
+::is scalar do {$rc->{option}{'harhess'}}, "yath", '$rc->{option}{\'harhess\'}           # => yath';
+::is scalar do {$rc->{option}{'harness-options'}}, scalar do {""}, '$rc->{option}{\'harness-options\'}   # -> ""';
 
 # 
 # Можно создавать с другим путём к файлу:
 # 
 
-local ($::_g0 = do {Liveman::RC->new(livemanrc => "sub/custom.md")->livemanrc}, $::_e0 = "sub/custom.md"); ::ok $::_g0 eq $::_e0, 'Liveman::RC->new(livemanrc => "sub/custom.md")->livemanrc  # => sub/custom.md' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {Liveman::RC->new(livemanrc => "sub/custom.md")->livemanrc}, "sub/custom.md", 'Liveman::RC->new(livemanrc => "sub/custom.md")->livemanrc  # => sub/custom.md';
 
 # 
 # ## livemanrc ()
@@ -69,7 +69,7 @@ local ($::_g0 = do {Liveman::RC->new(livemanrc => "sub/custom.md")->livemanrc}, 
 # Возвращает путь к конфигурационному файлу (по умолчанию `livemanrc.md`):
 # 
 ::done_testing; }; subtest 'livemanrc ()' => sub { 
-local ($::_g0 = do {Liveman::RC->new->livemanrc}, $::_e0 = do {"livemanrc.md"}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, 'Liveman::RC->new->livemanrc  # -> "livemanrc.md"' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {Liveman::RC->new->livemanrc}, scalar do {"livemanrc.md"}, 'Liveman::RC->new->livemanrc  # -> "livemanrc.md"';
 
 # 
 # ## load ()
@@ -88,8 +88,8 @@ write_text 'livemanrc.md', << 'END';
 END
 
 my $rc = Liveman::RC->new->load;
-local ($::_g0 = do {$rc->{option}{'with-version'}}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'with-version\'}   # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$rc->{option}{'without-diff'}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc->{option}{\'without-diff\'}   # -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$rc->{option}{'with-version'}}, scalar do {1}, '$rc->{option}{\'with-version\'}   # -> 1';
+::is scalar do {$rc->{option}{'without-diff'}}, scalar do {0}, '$rc->{option}{\'without-diff\'}   # -> 0';
 
 # 
 # Отсутствующие в файле опции сохраняют значения по умолчанию. Неизвестная опция вызывает предупреждение.
@@ -106,8 +106,8 @@ Liveman::RC->new->update;
 
 my $rc_content = read_text 'livemanrc.md';
 
-local ($::_g0 = do {$rc_content =~ /\* \[ \] with-version/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc_content =~ /\* \[ \] with-version/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$rc_content =~ /\* \[ \] without-diff/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$rc_content =~ /\* \[ \] without-diff/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$rc_content =~ /\* \[ \] with-version/}, scalar do {1}, '$rc_content =~ /\* \[ \] with-version/  # -> 1';
+::is scalar do {$rc_content =~ /\* \[ \] without-diff/}, scalar do {1}, '$rc_content =~ /\* \[ \] without-diff/  # -> 1';
 
 # 
 # Дописывание недостающей опции в существующую секцию:
@@ -125,9 +125,9 @@ Liveman::RC->new->load->update;
 
 my $upd = read_text 'livemanrc.md';
 
-local ($::_g0 = do {$upd =~ /My custom description/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /My custom description/ # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$upd =~ /\* \[X\] with-version/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /\* \[X\] with-version/ # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$upd =~ /\* \[ \] without-diff/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$upd =~ /\* \[ \] without-diff/ # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$upd =~ /My custom description/}, scalar do {1}, '$upd =~ /My custom description/ # -> 1';
+::is scalar do {$upd =~ /\* \[X\] with-version/}, scalar do {1}, '$upd =~ /\* \[X\] with-version/ # -> 1';
+::is scalar do {$upd =~ /\* \[ \] without-diff/}, scalar do {1}, '$upd =~ /\* \[ \] without-diff/ # -> 1';
 
 # 
 # Повторный вызов `update` идемпотентен:
@@ -139,7 +139,7 @@ Liveman::RC->new->load->update;
 
 my $after = read_text 'livemanrc.md';
 
-local ($::_g0 = do {$before eq $after}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$before eq $after  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$before eq $after}, scalar do {1}, '$before eq $after  # -> 1';
 
 # 
 # # AUTHOR

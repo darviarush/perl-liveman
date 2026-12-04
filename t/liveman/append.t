@@ -10,7 +10,7 @@ use Liveman::Append;
 
 my $liveman_append = Liveman::Append->new;
 
-local ($::_g0 = do {ref $liveman_append}, $::_e0 = "Liveman::Append"); ::ok $::_g0 eq $::_e0, 'ref $liveman_append     # => Liveman::Append' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {ref $liveman_append}, "Liveman::Append", 'ref $liveman_append     # => Liveman::Append';
 
 # 
 # # DESCRIPTION
@@ -80,7 +80,7 @@ local ($::_g0 = do {ref $liveman_append}, $::_e0 = "Liveman::Append"); ::ok $::_
 #@< EOF
 # 
 ::done_testing; }; subtest 'append ($path)' => sub { 
-local ($::_g0 = do {-e "lib/Alt/The/Plan.md"}, $::_e0 = do {undef}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '-e "lib/Alt/The/Plan.md" # -> undef' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {-e "lib/Alt/The/Plan.md"}, scalar do {undef}, '-e "lib/Alt/The/Plan.md" # -> undef';
 
 # Set the mocks:
 *Liveman::Append::_git_user_name = sub {'Yaroslav O. Kosmina'};
@@ -90,19 +90,19 @@ local ($::_g0 = do {-e "lib/Alt/The/Plan.md"}, $::_e0 = do {undef}); ::ok define
 *Liveman::Append::_land = sub {"Rusland"};
 
 my $liveman_append = Liveman::Append->new->append("lib/Alt/The/Plan.pm");
-local ($::_g0 = do {$liveman_append->{count}}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{count}	# -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {7}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 7' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$liveman_append->{count}}, scalar do {1}, '$liveman_append->{count}	# -> 1';
+::is scalar do {$liveman_append->{added}}, scalar do {7}, '$liveman_append->{added}	# -> 7';
 
-local ($::_g0 = do {-e "lib/Alt/The/Plan.md"}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '-e "lib/Alt/The/Plan.md" # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {-e "lib/Alt/The/Plan.md"}, scalar do {1}, '-e "lib/Alt/The/Plan.md" # -> 1';
 
 # And again:
 $liveman_append = Liveman::Append->new->append("lib/Alt/The/Plan.pm");
-local ($::_g0 = do {$liveman_append->{count}}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{count}	# -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {0}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 0' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$liveman_append->{count}}, scalar do {1}, '$liveman_append->{count}	# -> 1';
+::is scalar do {$liveman_append->{added}}, scalar do {0}, '$liveman_append->{added}	# -> 0';
 
 # 
 # File lib/Alt/The/Plan.md is:
-{ my $s = 'lib/Alt/The/Plan.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; my $expected = '# NAME
+{ my $s = 'lib/Alt/The/Plan.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; ::is $got, '# NAME
 
 Alt::The::Plan - 
 
@@ -179,7 +179,7 @@ Yaroslav O. Kosmina <dart@cpan.org>
 # COPYRIGHT
 
 The Alt::The::Plan module is copyright © 2023 Yaroslav O. Kosmina. Rusland. All rights reserved.
-'; ::ok $got eq $expected, 'File lib/Alt/The/Plan.md' or ::diag ::_string_diff($got, $expected) }
+', 'File lib/Alt/The/Plan.md' }
 # 
 # `aspect`, `have` и `havelock` учитываются, только если стоят в начале строки (без ведущих пробелов); имена могут быть в кавычках. `subtype` учитывается с любым отступом в начале строки и попадает в секцию `SUBTYPES`.
 # 
@@ -212,11 +212,11 @@ The Alt::The::Plan module is copyright © 2023 Yaroslav O. Kosmina. Rusland. All
 *Liveman::Append::_land = sub {"Rusland"};
 
 my $liveman_append = Liveman::Append->new->append("lib/Alt/The/Aspect.pm");
-local ($::_g0 = do {$liveman_append->{added}}, $::_e0 = do {4}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$liveman_append->{added}	# -> 4' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$liveman_append->{added}}, scalar do {4}, '$liveman_append->{added}	# -> 4';
 
 # 
 # File lib/Alt/The/Aspect.md is:
-{ my $s = 'lib/Alt/The/Aspect.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; my $expected = '# NAME
+{ my $s = 'lib/Alt/The/Aspect.md'; open my $__f__, '<:encoding(UTF-8)', $s or die "Read $s: $!"; my $got = join '', <$__f__>; close $__f__; ::is $got, '# NAME
 
 Alt::The::Aspect - 
 
@@ -271,7 +271,7 @@ Yaroslav O. Kosmina <dart@cpan.org>
 # COPYRIGHT
 
 The Alt::The::Aspect module is copyright © 2023 Yaroslav O. Kosmina. Rusland. All rights reserved.
-'; ::ok $got eq $expected, 'File lib/Alt/The/Aspect.md' or ::diag ::_string_diff($got, $expected) }
+', 'File lib/Alt/The/Aspect.md' }
 # 
 # # AUTHOR
 # 

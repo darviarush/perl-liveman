@@ -10,8 +10,8 @@ use Liveman::CoverBadge;
 
 my $cover_badge = Liveman::CoverBadge->new;
 
-local ($::_g0 = do {$cover_badge->{coverage_html}}, $::_e0 = "cover_db/coverage.html"); ::ok $::_g0 eq $::_e0, '$cover_badge->{coverage_html}  # => cover_db/coverage.html' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$cover_badge->{badge_path}}, $::_e0 = "doc/badges/total.svg"); ::ok $::_g0 eq $::_e0, '$cover_badge->{badge_path}     # => doc/badges/total.svg' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$cover_badge->{coverage_html}}, "cover_db/coverage.html", '$cover_badge->{coverage_html}  # => cover_db/coverage.html';
+::is scalar do {$cover_badge->{badge_path}}, "doc/badges/total.svg", '$cover_badge->{badge_path}     # => doc/badges/total.svg';
 
 # 
 # # DESCRIPTION
@@ -40,8 +40,8 @@ local ($::_g0 = do {$cover_badge->{badge_path}}, $::_e0 = "doc/badges/total.svg"
 ::done_testing; }; subtest 'new (%param)' => sub { 
 my $cover_badge = Liveman::CoverBadge->new;
 
-local ($::_g0 = do {$cover_badge->{coverage_html}}, $::_e0 = "cover_db/coverage.html"); ::ok $::_g0 eq $::_e0, '$cover_badge->{coverage_html}  # => cover_db/coverage.html' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$cover_badge->{badge_path}}, $::_e0 = "doc/badges/total.svg"); ::ok $::_g0 eq $::_e0, '$cover_badge->{badge_path}     # => doc/badges/total.svg' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$cover_badge->{coverage_html}}, "cover_db/coverage.html", '$cover_badge->{coverage_html}  # => cover_db/coverage.html';
+::is scalar do {$cover_badge->{badge_path}}, "doc/badges/total.svg", '$cover_badge->{badge_path}     # => doc/badges/total.svg';
 
 # 
 # Можно переопределить пути:
@@ -49,7 +49,7 @@ local ($::_g0 = do {$cover_badge->{badge_path}}, $::_e0 = "doc/badges/total.svg"
 
 my $cover_badge = Liveman::CoverBadge->new(badge_path => 'doc/cover.svg');
 
-local ($::_g0 = do {$cover_badge->{badge_path}}, $::_e0 = "doc/cover.svg"); ::ok $::_g0 eq $::_e0, '$cover_badge->{badge_path}  # => doc/cover.svg' or ::diag ::_string_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$cover_badge->{badge_path}}, "doc/cover.svg", '$cover_badge->{badge_path}  # => doc/cover.svg';
 
 # 
 # ## svg ($percentage)
@@ -60,9 +60,9 @@ local ($::_g0 = do {$cover_badge->{badge_path}}, $::_e0 = "doc/cover.svg"); ::ok
 my $cover_badge = Liveman::CoverBadge->new;
 
 my $svg = $cover_badge->svg(95);
-local ($::_g0 = do {$svg =~ /coverage/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$svg =~ /coverage/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$svg =~ /95%/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$svg =~ /95%/       # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$svg =~ /#00FA9A/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$svg =~ /#00FA9A/   # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$svg =~ /coverage/}, scalar do {1}, '$svg =~ /coverage/  # -> 1';
+::is scalar do {$svg =~ /95%/}, scalar do {1}, '$svg =~ /95%/       # -> 1';
+::is scalar do {$svg =~ /#00FA9A/}, scalar do {1}, '$svg =~ /#00FA9A/   # -> 1';
 
 # 
 # Пороги цвета:
@@ -70,12 +70,12 @@ local ($::_g0 = do {$svg =~ /#00FA9A/}, $::_e0 = do {1}); ::ok defined($::_g0) =
 
 my $cover_badge = Liveman::CoverBadge->new;
 
-local ($::_g0 = do {$cover_badge->svg(90) =~ /#00FA9A/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$cover_badge->svg(90) =~ /#00FA9A/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$cover_badge->svg(89) =~ /#ADFF2F/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$cover_badge->svg(89) =~ /#ADFF2F/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$cover_badge->svg(80) =~ /#ADFF2F/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$cover_badge->svg(80) =~ /#ADFF2F/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$cover_badge->svg(79) =~ /#FFFF00/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$cover_badge->svg(79) =~ /#FFFF00/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$cover_badge->svg(70) =~ /#FFFF00/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$cover_badge->svg(70) =~ /#FFFF00/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$cover_badge->svg(69) =~ /#DC143C/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$cover_badge->svg(69) =~ /#DC143C/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$cover_badge->svg(90) =~ /#00FA9A/}, scalar do {1}, '$cover_badge->svg(90) =~ /#00FA9A/  # -> 1';
+::is scalar do {$cover_badge->svg(89) =~ /#ADFF2F/}, scalar do {1}, '$cover_badge->svg(89) =~ /#ADFF2F/  # -> 1';
+::is scalar do {$cover_badge->svg(80) =~ /#ADFF2F/}, scalar do {1}, '$cover_badge->svg(80) =~ /#ADFF2F/  # -> 1';
+::is scalar do {$cover_badge->svg(79) =~ /#FFFF00/}, scalar do {1}, '$cover_badge->svg(79) =~ /#FFFF00/  # -> 1';
+::is scalar do {$cover_badge->svg(70) =~ /#FFFF00/}, scalar do {1}, '$cover_badge->svg(70) =~ /#FFFF00/  # -> 1';
+::is scalar do {$cover_badge->svg(69) =~ /#DC143C/}, scalar do {1}, '$cover_badge->svg(69) =~ /#DC143C/  # -> 1';
 
 # 
 # ## load ()
@@ -90,7 +90,7 @@ local ($::_g0 = do {$cover_badge->svg(69) =~ /#DC143C/}, $::_e0 = do {1}); ::ok 
 ::done_testing; }; subtest 'load ()' => sub { 
 my $cover_badge = Liveman::CoverBadge->new->load;
 
-local ($::_g0 = do {$cover_badge->{coverage}}, $::_e0 = do {75.5}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$cover_badge->{coverage}  # -> 75.5' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$cover_badge->{coverage}}, scalar do {75.5}, '$cover_badge->{coverage}  # -> 75.5';
 
 # 
 # Если отчёт не содержит данных покрытия, `coverage` остаётся неопределённым.
@@ -102,11 +102,11 @@ local ($::_g0 = do {$cover_badge->{coverage}}, $::_e0 = do {75.5}); ::ok defined
 ::done_testing; }; subtest 'save ()' => sub { 
 my $cover_badge = Liveman::CoverBadge->new->load->save;
 
-local ($::_g0 = do {-e 'doc/badges/total.svg'}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '-e \'doc/badges/total.svg\'  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {-e 'doc/badges/total.svg'}, scalar do {1}, '-e \'doc/badges/total.svg\'  # -> 1';
 
 my $badge = do { open my $f, '<', 'doc/badges/total.svg' or die $!; local $/; <$f> };
-local ($::_g0 = do {$badge =~ /coverage/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$badge =~ /coverage/  # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
-local ($::_g0 = do {$badge =~ /75.5%/}, $::_e0 = do {1}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, '$badge =~ /75.5%/     # -> 1' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
+::is scalar do {$badge =~ /coverage/}, scalar do {1}, '$badge =~ /coverage/  # -> 1';
+::is scalar do {$badge =~ /75.5%/}, scalar do {1}, '$badge =~ /75.5%/     # -> 1';
 
 # 
 # # AUTHOR

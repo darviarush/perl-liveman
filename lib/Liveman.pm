@@ -16,7 +16,7 @@ use Liveman::Cpanfile;
 use Liveman::MinillaPod2Markdown;
 
 # Конструктор
-	sub new {
+sub new {
 	my $cls = shift;
 	my $self = bless {@_}, $cls;
 	delete $self->{files} if $self->{files} && !scalar @{$self->{files}};
@@ -107,9 +107,8 @@ sub _to_testing {
 	my $expected = $x{expected};
 	my $q = _q_esc($line =~ s!\s*$!!r);
 	my $code = trim($x{code});
-
-	if($self->{'without-diff'}) {
-		my $qm = quotemeta $expected;
+	
+	if($self->{without_diff}) {
 		return do {
 			if(exists $x{is_deeply}) { "::is_deeply scalar do {$code}, scalar do {$expected}, '$q';\n" }
 			elsif(exists $x{is}) { "::is scalar do {$code}, scalar do {$expected}, '$q';\n" }
@@ -118,14 +117,14 @@ sub _to_testing {
 			elsif(exists $x{file}) { "{ my \$s = '${\_q_esc $x{file}}'; open my \$__f__, '<:encoding(UTF-8)', \$s or die \"Read \$s: \$!\"; my \$got = join '', <\$__f__>; close \$__f__; ::is \$got, '${\_q_esc $expected}', '$q' }\n" }
 			elsif(exists $x{like}) { "::like scalar do {$code}, qr{${\_qr_esc $expected}}, '$q';\n" }
 			elsif(exists $x{unlike}) { "::unlike scalar do {$code}, qr{${\_qr_esc $expected}}, '$q';\n" }
-			elsif(exists $x{qqbegins}) { "::like scalar do {$code}, qr{^${\_q_esc $qm}}, '$q';\n" }
-			elsif(exists $x{qqends}) { "::like scalar do {$code}, qr{${\_q_esc $qm}\$}, '$q';\n" }
-			elsif(exists $x{qqinners}) { "::like scalar do {$code}, qr{${\_q_esc $qm}}, '$q';\n" }
-			elsif(exists $x{begins}) { "::like scalar do {$code}, qr{^${\_q_esc $qm}}, '$q';\n" }
-			elsif(exists $x{ends}) { "::like scalar do {$code}, qr{${\_q_esc $qm}\$}, '$q';\n" }
-			elsif(exists $x{inners}) { "::like scalar do {$code}, qr{${\_q_esc $qm}}, '$q';\n" }
-			elsif(exists $x{error}) { "eval {$code}; ::like \$\@, qr{^${\_q_esc $qm}}, '$q';\n" }
-			elsif(exists $x{qqerror}) { "eval {$code}; ::like \$\@, qr{^${\_q_esc $qm}}, '$q';\n" }
+			elsif(exists $x{qqbegins}) { "::like scalar do {$code}, \"${\_qq_esc $expected}\", '$q';\n" }
+			elsif(exists $x{qqends}) { "::like scalar do {$code}, \"${\_qq_esc $expected}\", '$q';\n" }
+			elsif(exists $x{qqinners}) { "::like scalar do {$code}, \"${\_qq_esc $expected}\", '$q';\n" }
+			elsif(exists $x{begins}) { "::like scalar do {$code}, '${\_q_esc $expected}', '$q';\n" }
+			elsif(exists $x{ends}) { "::like scalar do {$code}, '${\_q_esc $expected}', '$q';\n" }
+			elsif(exists $x{inners}) { "::like scalar do {$code}, '${\_q_esc $expected}', '$q';\n" }
+			elsif(exists $x{error}) { "eval {$code}; ::like \$\@, '${\_q_esc $expected}', '$q';\n" }
+			elsif(exists $x{qqerror}) { "eval {$code}; ::like \$\@, \"${\_qq_esc $expected}\", '$q';\n" }
 			elsif(exists $x{qrerror}) { "eval {$code}; ::like \$\@, qr{${\_qr_esc $expected}}, '$q';\n" }
 			elsif(exists $x{unqrerror}) { "eval {$code}; ::unlike \$\@, qr{${\_qr_esc $expected}}, '$q';\n" }
 			else { # Что-то ужасное вырвалось на волю!

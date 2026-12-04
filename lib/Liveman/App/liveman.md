@@ -102,7 +102,7 @@ liveman [-h] [--man] [-A pkg [license]] [-u] [-w|-W] [-o][-c][-f][-p|-y] [-a] [<
 
 **-w**, **--with-diff**
 
-Генерировать тесты с хелперами `String::Diff`/`Data::Dumper`/`Term::ANSIColor` (диффы в диагностике).
+Генерировать тесты с хелперами `String::Diff`/`Data::Dumper`/`Term::ANSIColor` (дифы в диагностике).
 
 **-W**, **--without-diff**
 

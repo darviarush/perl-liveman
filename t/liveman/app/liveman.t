@@ -36,7 +36,7 @@ use common::sense; use open qw/:std :utf8/;  use Carp qw//; use Cwd qw//; use Fi
 # Показать версию и выйти.
 # 
 subtest 'OPTIONS' => sub { 
-::like scalar do {`perl $ENV{PROJECT_DIR}/script/liveman --version`}, qr{^\d+\.\d+$}, '`perl $ENV{PROJECT_DIR}/script/liveman --version` # ~> ^\d+\.\d+$'; undef $::_g0; undef $::_e0;
+::like scalar do {`perl $ENV{PROJECT_DIR}/script/liveman --version`}, qr{^\d+\.\d+$}, '`perl $ENV{PROJECT_DIR}/script/liveman --version` # ~> ^\d+\.\d+$';
 
 # 
 # **--man**
@@ -102,7 +102,7 @@ subtest 'OPTIONS' => sub {
 # 
 # **-w**, **--with-diff**
 # 
-# Генерировать тесты с хелперами `String::Diff`/`Data::Dumper`/`Term::ANSIColor` (диффы в диагностике).
+# Генерировать тесты с хелперами `String::Diff`/`Data::Dumper`/`Term::ANSIColor` (дифы в диагностике).
 # 
 # **-W**, **--without-diff**
 # 
